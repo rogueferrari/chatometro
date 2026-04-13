@@ -35,8 +35,8 @@ public class ViewController {
     var lista = service.listar();
     var ultimaPunicao = punicaoService.ultimaPunicao().orElse(null);
 
-    // boolean estourou = porcentagem >= 100;
-    // boolean mostrarPunicao = estourou;
+    boolean estourou = porcentagem >= 100;
+    boolean mostrarPunicao = estourou;
 
     LocalDateTime fim = config.getInicioCiclo()
         .plusDays(config.getDiasReset());
