@@ -1,5 +1,7 @@
 package com.chatometro.chatometro.repository;
 
-public class ConfiguracaoRepository {
+import org.springframework.data.jpa.repository.JpaRepository;
+import com.chatometro.chatometro.model.Configuracao;
 
+public interface ConfiguracaoRepository extends JpaRepository<Configuracao, Long> {
 }
