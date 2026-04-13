@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+  <title>Chatômetro</title>
+
+  <style>
+    body {
+      font-family: Arial;
+      text-align: center;
+    }
+
+    .torre-container {
+      width: 120px;
+      height: 300px;
+      border: 2px solid #333;
+      margin: 20px auto;
+      display: flex;
+      align-items: flex-end;
+      background: #eee;
+    }
+
+    .torre {
+      width: 100%;
+      transition: 0.5s;
+    }
+
+    .verde {
+      background: green;
+    }
+
+    .laranja {
+      background: orange;
+    }
+
+    .vermelho {
+      background: red;
+    }
+
+    button {
+      margin: 5px;
+      padding: 8px;
+    }
+  </style>
+</head>
+
+<body>
+
+  <h1>Chatômetro 🤨</h1>
+
+  <input id="motivo" placeholder="Digite a chatice">
+  <button onclick="enviar()">Adicionar</button>
+
+  <div class="torre-container">
+    <div class="torre" th:style="'height:' + ${porcentagem} + '%'" th:classappend="
+            ${porcentagem} < 50 ? 'verde' :
+            (${porcentagem} < 80 ? 'laranja' : 'vermelho')
+         ">
+    </div>
+  </div>
+
+  <p><b th:text="${total}"></b> / <span th:text="${limite}"></span></p>
+
+  <p>Reset automático em <b th:text="${diasRestantes}"></b> dias</p>
+
+  <ul>
+    <li th:each="item : ${lista}">
+      <span th:text="${item.motivo}"></span>
+    </li>
+  </ul>
+
+  <!-- PUNIÇÃO -->
+  <div th:if="${porcentagem >= 100 and ultimaPunicao == null}">
+    <h3>🚨 Limite ultrapassado!</h3>
+    <button onclick="aplicarPunicao('Silêncio')">🤐</button>
+    <button onclick="aplicarPunicao('Desculpa')">🙏</button>
+    <button onclick="aplicarPunicao('Café')">☕</button>
+  </div>
+
+  <div th:if="${ultimaPunicao != null}">
+    <h3>Última punição: <span th:text="${ultimaPunicao.descricao}"></span></h3>
+  </div>
+
+  <button onclick="resetar()">🔄 Zerar Chatômetro</button>
+
+  <script>
+    async function enviar() {
+      const motivo = document.getElementById("motivo").value;
+
+      await fetch("/chatometro", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ motivo })
+      });
+
+      location.reload();
+    }
+
+    async function aplicarPunicao(descricao) {
+      await fetch("/chatometro/punicao", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ descricao })
+      });
+
+      location.reload();
+    }
+
+    async function resetar() {
+      await fetch("/chatometro/reset", {
+        method: "DELETE"
+      });
+
+      location.reload();
+    }
+  </script>
+
+</body>
+
+</html>
