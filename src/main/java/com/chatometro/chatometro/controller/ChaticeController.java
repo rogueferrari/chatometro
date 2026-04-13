@@ -32,6 +32,6 @@ public class ChaticeController {
 
   @PostMapping("/punicao")
   public void aplicarPunicao(@RequestBody Map<String, String> body) {
-    punicaoService.salvar(body.get("descricao"));
+    punicaoService.aplicarPunicao(body.get("descricao"));
   }
 }
